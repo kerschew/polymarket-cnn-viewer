@@ -36,6 +36,14 @@
 </aside>
 
 <main>
+  <form id="url-form" autocomplete="off">
+    <input id="url" type="text" placeholder="Paste any Polymarket market or event URL to predict it live…" aria-label="Polymarket URL">
+    <button type="submit">Predict</button>
+  </form>
+  <div id="url-row">
+    <select id="url-pick" hidden title="Markets in this event"></select>
+    <span id="url-status" class="muted"></span>
+  </div>
   <header id="market-head">
     <div id="m-event" class="muted"></div>
     <h2 id="m-title">Select a market</h2>
@@ -58,7 +66,7 @@
 
   <section id="chart-wrap">
     <div class="chart-box main"><canvas id="price-chart" aria-label="Price history with actual and predicted branches"></canvas></div>
-    <div class="chart-label muted">Volume per day (USD)</div>
+    <div class="chart-label muted" id="vol-label">Volume per day (USD)</div>
     <div class="chart-box vol"><canvas id="vol-chart" aria-label="Daily volume"></canvas></div>
     <div id="empty" class="muted">Pick a market on the left to see its price history and the CNN's forecast.</div>
   </section>

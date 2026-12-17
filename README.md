@@ -7,6 +7,12 @@ Pick a market in the sidebar. The chart shows:
 - the actual price over the hidden part of the series, ending at the resolved outcome;
 - the CNN's forecast, a dashed line from the last visible price to its P(YES).
 
+**Any live market:** paste a Polymarket link (`polymarket.com/event/…`, or a condition ID) into the bar at the top. The page builds the market's daily rows in the browser the same way `build_daily.py` built the dataset:
+- closes from 1-day midpoint buckets and high/low from 12-hour buckets (Data API `/v2/prices-history`);
+- volume and shares from taker trades (`/v2/trades`).
+
+Trades come newest first, so only enough pages are fetched to cover the model's 100-day window; older days show no volume. For an open market, the model sees everything up to now, and the forecast runs to the market's end date. Event links with several markets get a picker. A market that is already in the dataset uses its stored history.
+
 The model runs in the browser with [onnxruntime-web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html). That is why the "hidden from the model" slider can move the cut and re-run the prediction live. The model was trained at one cut (shown in the footer), so other cuts are out of distribution.
 
 ## Layout
