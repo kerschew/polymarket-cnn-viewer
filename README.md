@@ -24,7 +24,7 @@ The model runs in the browser with [onnxruntime-web](https://onnxruntime.ai/docs
 ## Updating the model
 
 1. In Colab, run `notebook/market_cnn.ipynb` through the final export cell.
-2. Copy `model.onnx`, `model.json` and `split.json` from `CKPT_DIR/RUN_NAME/web/` on Drive into `model/`.
+2. The export cell downloads `model_export.zip` to your browser (the same files also go to `CKPT_DIR/RUN_NAME/web/` on Drive, which can take minutes to sync). Unzip it into `model/`.
 3. Commit and push.
 
 The model committed now is a 4-epoch CPU test run (`run_name: localtest`), only there to exercise the site.

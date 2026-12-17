@@ -27,7 +27,7 @@ sub(0, "- `DATA_DIR/us_election_markets_2024_2026.csv`: the market list with the
        "- `DATA_DIR/LIST_FILE`: the market list with the labels (politics: `polymarket_closed_politics_markets.csv`, "
        "elections: `us_election_markets_2024_2026.csv`)")
 set_src(0, src_of(0).rstrip('\n') + '\n\n**Website:** the last cell exports the best checkpoint to `CKPT_DIR/RUN_NAME/web/` '
-        '(`model.onnx`, `model.json`, `split.json`). Copy those three files into the viewer repo\'s `model/` folder.\n')
+        '(`model.onnx`, `model.json`, `split.json`) and, on Colab, also downloads them as `model_export.zip`. Unzip that into the viewer repo\'s `model/` folder.\n')
 
 # 2: config
 sub(2, "    DATA_DIR='/content/drive/MyDrive/polymarket_election_markets',  # folder holding the CSVs\n",
@@ -100,7 +100,19 @@ with open(os.path.join(WEB, 'model.json'), 'w') as f:
     json.dump(info, f, indent=1)
 with open(os.path.join(WEB, 'split.json'), 'w') as f:
     json.dump({'train': sorted(train_ids), 'val': sorted(val_ids)}, f)
-print('exported ->', WEB, sorted(os.listdir(WEB)))
+os.sync()
+print('exported ->', WEB)
+for name in sorted(os.listdir(WEB)):
+    print(f'  {name:<12} {os.path.getsize(os.path.join(WEB, name)):>10,} bytes')
+
+# Colab uploads Drive writes in the background, so new files can take minutes to appear on
+# drive.google.com. Download the three files directly as well, as model_export.zip.
+if IN_COLAB:
+    import shutil
+    from google.colab import files
+    zip_path = shutil.make_archive('/content/model_export', 'zip', WEB)
+    files.download(zip_path)
+    print('downloading', zip_path, '- unzip it into the viewer repo\'s model/ folder')
 '''
 cells.append({'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': export.splitlines(keepends=True)})
 json.dump(nb, open(out, 'w'), indent=1)
