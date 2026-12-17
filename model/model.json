@@ -14,11 +14,11 @@
   4
  ],
  "pad": "left: prices repeat the first visible value, volumes 0",
- "run_name": "localtest",
+ "run_name": "baseline",
  "list_file": "polymarket_closed_politics_markets.csv",
- "best_epoch": 3,
- "val_acc": 0.8869496231654106,
- "val_bal_acc": 0.8977656812884085,
- "train_acc": 0.8863455414012739,
- "exported_at": "2026-12-17T04:54:37+00:00"
+ "best_epoch": 2,
+ "val_acc": 0.9185820023373588,
+ "val_bal_acc": 0.8937403338346079,
+ "train_acc": 0.8809713375796179,
+ "exported_at": "2026-12-17T06:12:58+00:00"
 }
