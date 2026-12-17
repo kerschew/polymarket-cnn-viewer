@@ -1,0 +1,24 @@
+{
+ "features": [
+  "close",
+  "high",
+  "low",
+  "volume",
+  "shares_traded"
+ ],
+ "window": 100,
+ "cut_frac": 0.2,
+ "min_days": 10,
+ "log1p_features": [
+  3,
+  4
+ ],
+ "pad": "left: prices repeat the first visible value, volumes 0",
+ "run_name": "localtest",
+ "list_file": "polymarket_closed_politics_markets.csv",
+ "best_epoch": 3,
+ "val_acc": 0.8869496231654106,
+ "val_bal_acc": 0.8977656812884085,
+ "train_acc": 0.8863455414012739,
+ "exported_at": "2026-12-17T04:54:37+00:00"
+}

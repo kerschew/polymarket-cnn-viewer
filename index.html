@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polymarket CNN forecasts</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="side-head">
+    <h1>Markets</h1>
+    <input id="search" type="search" placeholder="Search title or event…" autocomplete="off">
+    <div class="filters">
+      <select id="f-split" title="Model split">
+        <option value="all">All markets</option>
+        <option value="val">Validation only</option>
+        <option value="train">Training only</option>
+      </select>
+      <select id="f-outcome" title="Resolved outcome">
+        <option value="all">Any outcome</option>
+        <option value="1">Resolved YES</option>
+        <option value="0">Resolved NO</option>
+      </select>
+      <select id="f-sort" title="Sort">
+        <option value="volume">By volume</option>
+        <option value="days">By length</option>
+        <option value="closed">By close date</option>
+      </select>
+    </div>
+    <div id="count" class="muted">Loading markets…</div>
+  </div>
+  <div id="list" tabindex="0"><div id="list-inner"></div></div>
+</aside>
+
+<main>
+  <header id="market-head">
+    <div id="m-event" class="muted"></div>
+    <h2 id="m-title">Select a market</h2>
+    <div id="m-meta" class="muted"></div>
+  </header>
+
+  <section id="controls" hidden>
+    <label>Hidden from the model: <b id="cut-val"></b>
+      <input id="cut" type="range" min="0" max="0.9" step="0.05">
+    </label>
+    <button id="cut-reset" type="button">Reset to training cut</button>
+  </section>
+
+  <section id="cards" hidden>
+    <div class="card"><div class="k">CNN prediction</div><div class="v" id="c-pred">–</div><div class="s" id="c-prob"></div></div>
+    <div class="card"><div class="k">Actual outcome</div><div class="v" id="c-actual">–</div><div class="s" id="c-actual-s"></div></div>
+    <div class="card"><div class="k">Last visible price</div><div class="v" id="c-last">–</div><div class="s" id="c-last-s"></div></div>
+    <div class="card"><div class="k">Model split</div><div class="v" id="c-split">–</div><div class="s" id="c-split-s"></div></div>
+  </section>
+
+  <section id="chart-wrap">
+    <div class="chart-box main"><canvas id="price-chart" aria-label="Price history with actual and predicted branches"></canvas></div>
+    <div class="chart-label muted">Volume per day (USD)</div>
+    <div class="chart-box vol"><canvas id="vol-chart" aria-label="Daily volume"></canvas></div>
+    <div id="empty" class="muted">Pick a market on the left to see its price history and the CNN's forecast.</div>
+  </section>
+
+  <details id="table-view" hidden>
+    <summary>Data table</summary>
+    <div class="table-scroll"><table><thead><tr><th>Date</th><th>Close</th><th>High</th><th>Low</th><th>Volume</th><th>Shares</th><th>Seen by model</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </details>
+
+  <footer id="model-info" class="muted"></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
